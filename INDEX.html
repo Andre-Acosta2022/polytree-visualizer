@@ -1,0 +1,150 @@
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol de Polinomios Avanzado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h2>Árbol de Polinomios</h2>
+                </div>
+                <p>Visualiza la estructura de árbol de tus expresiones polinómicas</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="polynomial"><i class="fas fa-calculator"></i> Ingresa tu polinomio:</label>
+                <input type="text" id="polynomial" placeholder="Ej: 4x^2 - 3x + 2" value="4x^2 - 3x + 2">
+            </div>
+            
+            <div class="form-group">
+                <label for="traversal"><i class="fas fa-route"></i> Tipo de recorrido:</label>
+                <select id="traversal">
+                    <option value="inorden">Inorden (clásico)</option>
+                    <option value="preorden">Preorden (notación polaca)</option>
+                    <option value="postorden">Postorden (polaca inversa)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="examples"><i class="fas fa-lightbulb"></i> Ejemplos rápidos:</label>
+                <select id="examples">
+                    <option value="">Selecciona un ejemplo</option>
+                    <option value="3x^3 - 2x^2 + 5x - 7">3x^3 - 2x^2 + 5x - 7</option>
+                    <option value="x^4 + 4x^2 + 4">x^4 + 4x^2 + 4</option>
+                    <option value="2y^2 - 8y + 6">2y^2 - 8y + 6</option>
+                    <option value="5a^3 - a + 10">5a^3 - a + 10</option>
+                </select>
+            </div>
+            
+            <button id="generate-btn">
+                <i class="fas fa-sync-alt"></i> Generar Árbol
+            </button>
+            
+            <div class="example">
+                <h4><i class="fas fa-list"></i> Ejemplos válidos:</h4>
+                <ul>
+                    <li>3x^2 + 2x - 5</li>
+                    <li>4y^3 - 2y^2 + y - 8</li>
+                    <li>2a^4 + 5a^2 - 3a + 7</li>
+                    <li>x^2 + 4x + 4</li>
+                    <li>5z - 3</li>
+                </ul>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                        <i class="fas fa-plus-minus"></i>
+                    </div>
+                    <span>Operadores (+, −, ·)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <span>Variables (x, y, z)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <span>Constantes</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <span>Exponente (^)</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Árbol de Expresión de Polinomios</h1>
+                <p>Visualiza la estructura en árbol de expresiones polinómicas y explora los diferentes recorridos: inorden, preorden y postorden.</p>
+            </div>
+            
+            <div class="tree-container">
+                <div class="tree-header">
+                    <h2><i class="fas fa-project-diagram"></i> Representación del Árbol</h2>
+                    <div class="controls">
+                        <div class="control-btn" id="zoom-in">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <div class="control-btn" id="zoom-out">
+                            <i class="fas fa-search-minus"></i>
+                        </div>
+                        <div class="control-btn" id="reset-view">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tree" id="tree"></div>
+                <div class="animation-controls">
+                    <div class="anim-btn" id="anim-slow">
+                        <i class="fas fa-turtle"></i> Lento
+                    </div>
+                    <div class="anim-btn active" id="anim-normal">
+                        <i class="fas fa-walking"></i> Normal
+                    </div>
+                    <div class="anim-btn" id="anim-fast">
+                        <i class="fas fa-running"></i> Rápido
+                    </div>
+                </div>
+            </div>
+            
+            <div class="traversals">
+                <div class="traversal-card">
+                    <h3><i class="fas fa-arrow-right"></i> Recorrido Inorden</h3>
+                    <div class="traversal-content" id="inorden-text">( ( 4 · x ^ 2 ) − ( 3 · x ) + 2 )</div>
+                </div>
+                
+                <div class="traversal-card">
+                    <h3><i class="fas fa-arrow-down"></i> Recorrido Preorden</h3>
+                    <div class="traversal-content" id="preorden-text">+ − · 4 ^ x 2 · 3 x 2</div>
+                </div>
+                
+                <div class="traversal-card">
+                    <h3><i class="fas fa-arrow-left"></i> Recorrido Postorden</h3>
+                    <div class="traversal-content" id="postorden-text">4 x 2 ^ · 3 x · − 2 +</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <script src="script.js"></script>
+</body>
+</html>
